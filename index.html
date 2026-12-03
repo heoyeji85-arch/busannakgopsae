@@ -15,7 +15,7 @@
 <style>
 @font-face{font-family:'Nakgopsae';src:url('assets/Nakgopsae-Regular.otf') format('opentype');font-display:swap}
 :root{--cream:#faf9d9;--pale:#ffe28f;--orange:#ff8022;--red:#d41f26;
-  --ink:#111;--muted:#6e6a5c;--card:#fffef0;--line:#e6e2c4}
+  --ink:#111;--muted:#6e6a5c;--card:#fffef0;--line:#e6e2c4;--blue:#5d84ae}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);
@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,249,217,.94);
 .icons a:hover{transform:translateY(-3px)}
 .icons svg{width:100%;height:100%;display:block}
 
-.strip{background:var(--red);color:var(--cream);padding:13px 0;text-align:center;
+.strip{background:var(--blue);color:var(--cream);padding:13px 0;text-align:center;
   font-weight:700;font-size:clamp(14px,2.4vw,17px)}
 
 section{padding:50px 0}
@@ -147,9 +147,11 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
     <!-- Delivery K -->
     <a href="https://www.deliveryk.com/" target="_blank" rel="noopener" aria-label="Delivery K">
       <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="18" fill="#1b2a4a"/>
-        <text x="32" y="42" text-anchor="middle" fill="#fff"
-              font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="700">dK</text>
+        <rect width="64" height="64" rx="18" fill="#FFC20E"/>
+        <text x="32" y="38" text-anchor="middle" fill="#111"
+              font-family="Helvetica,Arial,sans-serif" font-size="27" font-weight="700">dK</text>
+        <text x="32" y="52" text-anchor="middle" fill="#111"
+              font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="0.5">DELIVERY K</text>
       </svg>
     </a>
     <!-- 전화 -->
@@ -173,7 +175,7 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
   <div class="menu">
 
     <article class="card">
-      <video src="assets/m1_nakgopsae.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/m1_nakgopsae.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
       <div class="t">
         <div>
           <h3>Nakgopsae</h3>
@@ -185,7 +187,7 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
     </article>
 
     <article class="card">
-      <video src="assets/m2_jeongol.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/m2_jeongol.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
       <div class="t">
         <div>
           <h3><span data-l="vi en">Lẩu lòng bò</span><span data-l="ko">소곱창전골</span></h3>
@@ -209,7 +211,7 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
     </article>
 
     <article class="card">
-      <video src="assets/m4_gui.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/m4_gui.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
       <div class="t">
         <div>
           <h3><span data-l="vi en">Lòng non bò nướng</span><span data-l="ko">소곱창구이</span></h3>
@@ -292,9 +294,11 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
       </a>
         <a href="https://www.deliveryk.com/" target="_blank" rel="noopener" aria-label="Delivery K">
         <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" rx="18" fill="#1b2a4a"/>
-          <text x="32" y="42" text-anchor="middle" fill="#fff"
-                font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="700">dK</text>
+          <rect width="64" height="64" rx="18" fill="#FFC20E"/>
+          <text x="32" y="38" text-anchor="middle" fill="#111"
+                font-family="Helvetica,Arial,sans-serif" font-size="27" font-weight="700">dK</text>
+          <text x="32" y="52" text-anchor="middle" fill="#111"
+                font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="0.5">DELIVERY K</text>
         </svg>
       </a>
       <a href="tel:+84382358101" aria-label="038 235 8101">
@@ -326,6 +330,22 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
     b.addEventListener('click',function(){set(b.dataset.set);});
   });
   set(lang);
+})();
+</script>
+<script>
+(function(){
+  function go(){
+    document.querySelectorAll('video').forEach(function(v){
+      v.muted=true; v.defaultMuted=true; v.playsInline=true;
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    });
+  }
+  go();
+  document.addEventListener('visibilitychange',go);
+  window.addEventListener('pageshow',go);
+  ['touchstart','click','scroll'].forEach(function(e){
+    window.addEventListener(e,go,{once:true,passive:true});
+  });
 })();
 </script>
 </body>
