@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUSAN NAKGOPSAE · 부산 낙곱새 · Lẩu lòng bò Hàn Quốc tại TP.HCM</title>
+<meta name="description" content="Bộ nấu sẵn (meal kit) lẩu lòng bò Busan, giao tận nhà tại TP. Hồ Chí Minh. 호치민 한식 밀키트 · 부산 낙곱새">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:title" content="BUSAN NAKGOPSAE · 부산 낙곱새">
+<meta property="og:description" content="Lẩu lòng bò Busan · Meal kit giao tận nhà tại TP.HCM">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Yeon+Sung&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Nakgopsae';src:url('assets/Nakgopsae-Regular.otf') format('opentype');font-display:swap}
+:root{
+  --cream:#faf9d9; --pale:#ffe28f; --orange:#ff8022; --red:#d41f26;
+  --green:#618d56; --ink:#111; --muted:#6e6a5c; --card:#fffef0; --line:#e6e2c4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:'Be Vietnam Pro',-apple-system,'Apple SD Gothic Neo','Segoe UI',sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.disp{font-family:'Nakgopsae','Yeon Sung',sans-serif;letter-spacing:.5px}
+.ko{font-family:'Yeon Sung',sans-serif}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,249,217,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.bar img{height:44px;width:auto}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+
+/* hero */
+.hero{padding:48px 0 40px;text-align:center}
+.hero .logo{width:min(560px,92%);margin:0 auto 18px}
+.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px;font-weight:700}
+.hero p.sub{color:var(--muted);margin:0 0 26px;font-size:clamp(15px,2.4vw,18px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
+  padding:13px 22px;border-radius:999px;font-size:15px;border:2px solid var(--ink);
+  background:var(--ink);color:var(--cream);transition:transform .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+
+/* strip */
+.strip{background:var(--red);color:var(--cream);padding:14px 0;text-align:center;
+  font-weight:700;font-size:clamp(14px,2.4vw,17px)}
+
+/* sections */
+section{padding:56px 0}
+h2.disp{font-size:clamp(26px,4.6vw,38px);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.point{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.point b{display:block;font-size:18px;margin-bottom:6px}
+.point span{color:var(--muted);font-size:15px}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.item h3{margin:0;font-size:21px}
+.item .serve{color:var(--muted);font-size:13px;margin-top:2px}
+.item .price{color:var(--red);font-weight:700;font-size:21px;white-space:nowrap}
+.item ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.item li{margin:3px 0}
+.tag{position:absolute;top:-10px;left:18px;background:var(--red);color:#fff;
+  font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.addons{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.addons ul{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px}
+.addons li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.addons b{color:var(--red)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gal img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+
+/* delivery */
+table{width:100%;border-collapse:collapse;background:var(--card);
+  border:1px solid var(--line);border-radius:20px;overflow:hidden}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+tr:last-child td{border-bottom:0}
+.note{color:var(--muted);font-size:13.5px;margin-top:10px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cream);
+  font-weight:700;margin-bottom:10px}
+
+/* footer */
+footer{background:var(--ink);color:var(--cream);padding:44px 0 36px;margin-top:20px}
+footer img{height:64px;width:auto;margin-bottom:16px}
+footer a{color:var(--pale)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.fgrid div{font-size:15px}
+.copy{margin-top:28px;color:#9a9681;font-size:13px}
+
+[data-l]{display:none}
+html[data-lang="vi"] [data-l~="vi"],
+html[data-lang="ko"] [data-l~="ko"],
+html[data-lang="en"] [data-l~="en"]{display:revert}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top"><img src="assets/logo.png" alt="BUSAN NAKGOPSAE"></a>
+    <nav class="langs">
+      <button data-set="vi" aria-pressed="true">VI</button>
+      <button data-set="ko" aria-pressed="false">한</button>
+      <button data-set="en" aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero wrap">
+  <img class="logo" src="assets/logo.png" alt="부산 낙곱새 BUSAN NAKGOPSAE">
+  <h1 data-l="vi">Lẩu lòng bò Busan, nấu tại nhà bạn</h1>
+  <h1 data-l="ko">부산에서 먹던 그 낙곱새, 집에서 그대로</h1>
+  <h1 data-l="en">Busan beef tripe hot pot, cooked at your home</h1>
+  <p class="sub" data-l="vi">Nguyên liệu đã sơ chế, luộc sơ sẵn + sốt riêng của quán. Về nhà chỉ cần nấu là ăn.</p>
+  <p class="sub" data-l="ko">손질하고 애벌 삶아서, 비법 양념장까지. 받아서 끓이기만 하면 됩니다.</p>
+  <p class="sub" data-l="en">Prepped, pre-boiled and packed with our own sauce. Just heat and eat.</p>
+  <div class="cta">
+    <a class="btn red" href="https://zalo.me/0382358101" target="_blank" rel="noopener">Zalo · 038 235 8101</a>
+    <a class="btn" href="https://www.instagram.com/k_hotpot_saigon_hcmc/" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn ghost" href="tel:+84382358101">
+      <span data-l="vi">Gọi điện</span><span data-l="ko">전화하기</span><span data-l="en">Call</span>
+    </a>
+  </div>
+</div>
+
+<div class="strip">
+  <span data-l="vi">Giao hàng mỗi ngày 15:00 – 19:00 · Miễn phí giao Quận 2</span>
+  <span data-l="ko">매일 오후 3시–7시 배송 · 2군 무료배송</span>
+  <span data-l="en">Delivery daily 3–7 PM · Free in District 2</span>
+</div>
+
+<section class="wrap">
+  <h2 class="disp" data-l="vi">Vì sao chọn tụi mình</h2>
+  <h2 class="disp ko" data-l="ko">왜 부산 낙곱새인가</h2>
+  <h2 class="disp" data-l="en">Why us</h2>
+  <div class="grid3">
+    <div class="point">
+      <b data-l="vi">Công thức Busan</b><b data-l="ko">부산 그대로의 맛</b><b data-l="en">A Busan recipe</b>
+      <span data-l="vi">Chủ quán người Busan, nấu đúng vị lẩu lòng bò quê nhà.</span>
+      <span data-l="ko">부산 사람이 부산에서 먹던 그 맛으로 만듭니다.</span>
+      <span data-l="en">Made by a Busan native, the way it is eaten back home.</span>
+    </div>
+    <div class="point">
+      <b data-l="vi">Đã sơ chế sẵn</b><b data-l="ko">손질 끝난 밀키트</b><b data-l="en">Fully prepped</b>
+      <span data-l="vi">Lòng bò làm sạch, luộc sơ, rau cắt sẵn, sốt đong sẵn.</span>
+      <span data-l="ko">곱창 손질·애벌 삶기, 야채 손질, 양념장까지 다 돼 있습니다.</span>
+      <span data-l="en">Tripe cleaned and pre-boiled, vegetables cut, sauce measured.</span>
+    </div>
+    <div class="point">
+      <b data-l="vi">Giao tận nhà</b><b data-l="ko">집 앞까지 배달</b><b data-l="en">Delivered to you</b>
+      <span data-l="vi">Giao bằng Grab từ Quận 2, giữ lạnh suốt đường đi.</span>
+      <span data-l="ko">2군에서 그랩으로, 아이스팩과 함께 보냅니다.</span>
+      <span data-l="en">Sent by Grab from District 2, kept cold on the way.</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="disp" data-l="vi">Thực đơn</h2>
+  <h2 class="disp ko" data-l="ko">메뉴</h2>
+  <h2 class="disp" data-l="en">Menu</h2>
+  <p class="lead">
+    <span data-l="vi">Tất cả đều là bộ nấu sẵn (meal kit). Giá tính bằng VND.</span>
+    <span data-l="ko">모두 밀키트입니다. 가격은 동(VND) 기준입니다.</span>
+    <span data-l="en">Everything is a meal kit. Prices in VND.</span>
+  </p>
+
+  <div class="menu">
+    <article class="item">
+      <span class="tag">BEST</span>
+      <div class="top">
+        <div>
+          <h3>Nakgopsae <span class="ko">낙곱새</span></h3>
+          <div class="serve"><span data-l="vi">2 người</span><span data-l="ko">2인분</span><span data-l="en">serves 2</span></div>
+        </div>
+        <div class="price">390,000</div>
+      </div>
+      <ul>
+        <li data-l="vi">Lẩu cay bạch tuộc, lòng bò và tôm</li>
+        <li data-l="ko">낙지·곱창·새우가 들어간 매콤 전골</li>
+        <li data-l="en">Spicy octopus, beef tripe and shrimp hot pot</li>
+        <li data-l="vi">Lòng già bò 400g (sau khi luộc sơ còn 130g)</li>
+        <li data-l="ko">소대창 400g (애벌 삶은 후 130g)</li>
+        <li data-l="en">Large intestine 400g (130g after pre-boiling)</li>
+        <li data-l="vi">Tôm + bạch tuộc nhỏ 220g · rau / sốt / mì 300g</li>
+        <li data-l="ko">새우 + 쭈꾸미 220g · 야채 / 양념장 / 사리 300g</li>
+        <li data-l="en">Shrimp + baby octopus 220g · vegetables / sauce / noodles 300g</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="top">
+        <div>
+          <h3><span data-l="vi">Lẩu lòng bò</span><span data-l="en">Beef Tripe Hot Pot</span><span class="ko" data-l="ko">소곱창전골</span></h3>
+          <div class="serve"><span data-l="vi">2-3 người</span><span data-l="ko">2~3인분</span><span data-l="en">serves 2-3</span></div>
+        </div>
+        <div class="price">430,000</div>
+      </div>
+      <ul>
+        <li data-l="vi">Lòng non + dạ cỏ + lòng già bò 1kg (sau khi luộc sơ còn 300g)</li>
+        <li data-l="ko">소곱창 + 양 + 소대창 1kg (애벌 삶은 후 300g)</li>
+        <li data-l="en">Small + omasum + large intestine 1kg (300g after pre-boiling)</li>
+        <li data-l="vi">Rau / nấm / sốt 1000g</li>
+        <li data-l="ko">야채 / 버섯 / 양념장 1000g</li>
+        <li data-l="en">Vegetables / mushroom / sauce 1000g</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="top">
+        <div>
+          <h3><span data-l="vi">Lẩu gà lòng bò 1kg</span><span data-l="en">Chicken &amp; Tripe Stew 1kg</span><span class="ko" data-l="ko">1kg 곱도리탕</span></h3>
+          <div class="serve"><span data-l="vi">2-3 người</span><span data-l="ko">2~3인분</span><span data-l="en">serves 2-3</span></div>
+        </div>
+        <div class="price">430,000</div>
+      </div>
+      <ul>
+        <li data-l="vi">Lòng già 500g (sau khi luộc sơ còn 130g)</li>
+        <li data-l="ko">소대창 500g (애벌 삶은 후 130g)</li>
+        <li data-l="en">Large intestine 500g (130g after pre-boiling)</li>
+        <li data-l="vi">Gà rút xương 500g (sau khi luộc sơ còn 380g)</li>
+        <li data-l="ko">닭 순살 500g (애벌 삶은 후 380g)</li>
+        <li data-l="en">Boneless chicken 500g (380g after pre-boiling)</li>
+        <li data-l="vi">Khoai tây / cà rốt / rau / mì / sốt 500g</li>
+        <li data-l="ko">감자 / 당근 / 야채 / 사리 / 양념장 500g</li>
+        <li data-l="en">Potato / carrot / vegetables / noodles / sauce 500g</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="top">
+        <div>
+          <h3><span data-l="vi">Canh lòng bò</span><span data-l="en">Beef Tripe Stew</span><span class="ko" data-l="ko">소곱창찌개</span></h3>
+          <div class="serve"><span data-l="vi">1 người</span><span data-l="ko">1인분</span><span data-l="en">serves 1</span></div>
+        </div>
+        <div class="price">280,000</div>
+      </div>
+      <ul>
+        <li data-l="vi">Lòng non + dạ cỏ + lòng già bò 500g (sau khi luộc sơ còn 140g)</li>
+        <li data-l="ko">소곱창 + 양 + 소대창 500g (애벌 삶은 후 140g)</li>
+        <li data-l="en">Small + omasum + large intestine 500g (140g after pre-boiling)</li>
+        <li data-l="vi">Rau / nấm / sốt 600g · cùng vị với lẩu</li>
+        <li data-l="ko">야채 / 버섯 / 양념장 600g · 전골과 같은 맛</li>
+        <li data-l="en">Vegetables / mushroom / sauce 600g · same taste as the hot pot</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="top">
+        <div>
+          <h3><span data-l="vi">Lòng non bò nướng</span><span data-l="en">Grilled Small Intestine</span><span class="ko" data-l="ko">소곱창구이</span></h3>
+          <div class="serve"><span data-l="vi">2 người</span><span data-l="ko">2인분</span><span data-l="en">serves 2</span></div>
+        </div>
+        <div class="price">450,000</div>
+      </div>
+      <ul>
+        <li data-l="vi">Lòng non bò sống 1kg (sau khi luộc sơ còn 300g)</li>
+        <li data-l="ko">소곱창 원물 1kg (애벌 삶은 후 300g)</li>
+        <li data-l="en">Raw small intestine 1kg (300g after pre-boiling)</li>
+        <li data-l="vi">Nướng cùng hành tây / khoai tây / tỏi / kim chi / nấm</li>
+        <li data-l="ko">같이 굽는 것 — 생양파 / 생감자 / 생마늘 / 김치 / 버섯</li>
+        <li data-l="en">Grill with onion / potato / garlic / kimchi / mushroom</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="top">
+        <div>
+          <h3><span data-l="vi">Lòng bò nướng thập cẩm</span><span data-l="en">Mixed Grilled Tripe</span><span class="ko" data-l="ko">소곱창모듬구이</span></h3>
+          <div class="serve"><span data-l="vi">2 người</span><span data-l="ko">2인분</span><span data-l="en">serves 2</span></div>
+        </div>
+        <div class="price">450,000</div>
+      </div>
+      <ul>
+        <li data-l="vi">Lòng non + lòng già bò sống 1kg</li>
+        <li data-l="ko">소곱창 + 소대창 원물 1kg</li>
+        <li data-l="en">Small + large intestine 1kg raw</li>
+        <li data-l="vi">(sau khi luộc sơ: lòng non 200g + lòng già 100g)</li>
+        <li data-l="ko">(애벌 삶은 후 소곱창 200g + 소대창 100g)</li>
+        <li data-l="en">(after pre-boiling: small 200g + large 100g)</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="addons">
+    <b data-l="vi">Gọi thêm</b><b data-l="ko">추가 메뉴</b><b data-l="en">Add-on</b>
+    <ul>
+      <li><span data-l="vi">Thêm lòng non (lẩu)</span><span data-l="ko">전골용 소곱창 추가</span><span data-l="en">Extra small intestine</span><b>160,000</b></li>
+      <li><span data-l="vi">Thêm lòng non / lòng già (nướng)</span><span data-l="ko">구이용 소곱창 / 소대창 추가</span><span data-l="en">Extra tripe (grill)</span><b>170,000</b></li>
+      <li><span data-l="vi">Thêm ba chỉ bò</span><span data-l="ko">우삼겹 추가</span><span data-l="en">Extra beef brisket</span><b>70,000</b></li>
+      <li><span data-l="vi">Thêm nấm / đậu phụ</span><span data-l="ko">버섯 / 두부 추가</span><span data-l="en">Extra mushroom / tofu</span><b>40,000</b></li>
+      <li><span data-l="vi">Thêm mì (bánh gạo / miến)</span><span data-l="ko">사리 추가 (떡 / 당면)</span><span data-l="en">Extra noodles</span><b>30,000</b></li>
+      <li><span data-l="vi">Thêm sốt (30g)</span><span data-l="ko">추가 양념장 (30g)</span><span data-l="en">Extra sauce (30g)</span><b>20,000</b></li>
+    </ul>
+    <p class="note">
+      <span data-l="vi">* Chỉ gọi thêm khi đặt món chính. Ngăn mát 2 ngày · ngăn đông 1 tháng.</span>
+      <span data-l="ko">* 추가주문만 가능합니다. 냉장 이틀 · 냉동 한달 보관.</span>
+      <span data-l="en">* Add-ons only with a main order. Refrigerated 2 days · frozen 1 month.</span>
+    </p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="disp" data-l="vi">Hình ảnh</h2>
+  <h2 class="disp ko" data-l="ko">사진</h2>
+  <h2 class="disp" data-l="en">Gallery</h2>
+  <div class="gal">
+    <img src="assets/food1.jpg" alt="">
+    <img src="assets/food2.jpg" alt="">
+    <img src="assets/food3.jpg" alt="">
+    <img src="assets/food4.jpg" alt="">
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="disp" data-l="vi">Giao hàng</h2>
+  <h2 class="disp ko" data-l="ko">배송</h2>
+  <h2 class="disp" data-l="en">Delivery</h2>
+  <table>
+    <thead><tr>
+      <th><span data-l="vi">Khu vực</span><span data-l="ko">지역</span><span data-l="en">Area</span></th>
+      <th><span data-l="vi">Phí giao</span><span data-l="ko">배송료</span><span data-l="en">Fee</span></th>
+      <th><span data-l="vi">Ví dụ</span><span data-l="ko">예시</span><span data-l="en">Examples</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Quận 2</td><td><span data-l="vi">Miễn phí</span><span data-l="ko">무료</span><span data-l="en">Free</span></td><td>An Phú, Thảo Điền</td></tr>
+      <tr><td>Bình Thạnh / Thủ Thiêm</td><td>30,000</td><td>Vinhomes Central Park, Saigon Pearl, Sala</td></tr>
+      <tr><td>Quận 4 / 7 / Phú Mỹ Hưng</td><td>60,000</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    <span data-l="vi">** Giao bằng Grab từ Quận 2, mỗi ngày 15:00 – 19:00.</span>
+    <span data-l="ko">** 2군에서 그랩으로 발송, 매일 오후 3시–7시.</span>
+    <span data-l="en">** Sent by Grab from District 2, daily 3–7 PM.</span>
+  </p>
+</section>
+
+<section class="wrap">
+  <h2 class="disp" data-l="vi">Cách đặt</h2>
+  <h2 class="disp ko" data-l="ko">주문 방법</h2>
+  <h2 class="disp" data-l="en">How to order</h2>
+  <div class="steps">
+    <div class="step">
+      <b data-l="vi">Nhắn tin</b><b data-l="ko">메시지 보내기</b><b data-l="en">Message us</b>
+      <p data-l="vi">Zalo, KakaoTalk hoặc Instagram. Cho tụi mình biết món, địa chỉ và giờ muốn nhận.</p>
+      <p data-l="ko">잘로, 카카오톡, 인스타 DM으로 메뉴·주소·받고 싶은 시간을 알려주세요.</p>
+      <p data-l="en">Zalo, KakaoTalk or Instagram. Tell us the dish, address and the time you want it.</p>
+    </div>
+    <div class="step">
+      <b data-l="vi">Chuyển khoản</b><b data-l="ko">입금</b><b data-l="en">Transfer</b>
+      <p data-l="vi">Tụi mình gửi số tài khoản và mã QR. Có thể trả tiền mặt khi nhận.</p>
+      <p data-l="ko">계좌와 QR을 보내드립니다. 현금 결제도 됩니다.</p>
+      <p data-l="en">We send the account and a QR code. Cash on delivery is fine too.</p>
+    </div>
+    <div class="step">
+      <b data-l="vi">Nhận &amp; nấu</b><b data-l="ko">받아서 끓이기</b><b data-l="en">Receive &amp; cook</b>
+      <p data-l="vi">Đổ hết vào nồi, nấu khoảng 10 phút là xong.</p>
+      <p data-l="ko">냄비에 다 넣고 10분만 끓이면 완성입니다.</p>
+      <p data-l="en">Put everything in a pot and simmer about 10 minutes.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-cream.png" alt="BUSAN NAKGOPSAE">
+    <div class="fgrid">
+      <div>
+        <b data-l="vi">Đặt hàng</b><b data-l="ko">주문</b><b data-l="en">Order</b><br>
+        Zalo · <a href="tel:+84382358101">038 235 8101</a><br>
+        KakaoTalk · k_hotpot_saigon<br>
+        <a href="https://www.instagram.com/k_hotpot_saigon_hcmc/" target="_blank" rel="noopener">@k_hotpot_saigon_hcmc</a>
+      </div>
+      <div>
+        <b data-l="vi">Giờ hoạt động</b><b data-l="ko">운영 시간</b><b data-l="en">Hours</b><br>
+        <span data-l="vi">Giao hàng 15:00 – 19:00</span><span data-l="ko">배송 15:00 – 19:00</span><span data-l="en">Delivery 3–7 PM</span><br>
+        <span data-l="vi">Nhận tin nhắn 08:00 – 23:00</span><span data-l="ko">상담 08:00 – 23:00</span><span data-l="en">Messages 8 AM – 11 PM</span>
+      </div>
+      <div>
+        <b data-l="vi">Khu vực</b><b data-l="ko">지역</b><b data-l="en">Area</b><br>
+        <span data-l="vi">TP. Hồ Chí Minh · giao từ Quận 2</span>
+        <span data-l="ko">호치민시 · 2군에서 발송</span>
+        <span data-l="en">Ho Chi Minh City · from District 2</span>
+      </div>
+    </div>
+    <p class="copy">© 2026 BUSAN NAKGOPSAE · 부산 낙곱새</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var saved = localStorage.getItem('bn-lang');
+  var nav = (navigator.language||'vi').slice(0,2);
+  var lang = saved || (nav==='ko'?'ko':(nav==='vi'?'vi':'en'));
+  function set(l){
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    try{ localStorage.setItem('bn-lang', l); }catch(e){}
+    document.querySelectorAll('.langs button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.set===l));
+    });
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){
+    b.addEventListener('click', function(){ set(b.dataset.set); });
+  });
+  set(lang);
+})();
+</script>
+</body>
+</html>
