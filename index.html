@@ -28,24 +28,34 @@ img{max-width:100%;display:block}
 header{position:sticky;top:0;z-index:20;background:rgba(250,249,217,.94);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
-.bar img{height:50px;width:auto}
+.bar img{height:40px;width:auto}
 .langs{display:flex;gap:6px}
 .langs button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--ink);
   background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 
-.hero{padding:44px 0 34px;text-align:center}
-.hero .logo{width:min(600px,94%);margin:0 auto 16px}
-.hero p{color:var(--muted);margin:0 0 26px;font-size:clamp(15px,2.4vw,18px)}
+.hero{padding:56px 0 46px;text-align:center}
+.hero .logo{width:min(440px,78%);margin:0 auto 22px}
+.hero p.tag{color:var(--ink);margin:0 auto 30px;max-width:30ch;
+  font-size:clamp(14px,2.2vw,16px);font-weight:600;letter-spacing:.2px}
+.hero p.tag::after{content:"";display:block;width:34px;height:2px;
+  background:var(--orange);margin:16px auto 0;border-radius:2px}
+.cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;
+  border-radius:999px;padding:14px 30px;font-weight:700;font-size:15.5px;
+  letter-spacing:.2px;margin-bottom:30px}
+.cta:hover{filter:brightness(1.07)}
+.ctl{display:block;font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--muted);font-weight:700;margin:0 0 12px}
 
 /* 아이콘 버튼 */
-.icons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.icons a{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;
+.icons{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:9px 11px}
+.icons a{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;
   text-decoration:none;transition:transform .12s ease;overflow:hidden}
 .icons a:hover{transform:translateY(-3px)}
 .icons svg{width:100%;height:100%;display:block}
 
-.strip{background:var(--blue);color:var(--cream);padding:13px 0;text-align:center;
+.strip{background:var(--ink);color:var(--cream);letter-spacing:.2px;padding:13px 0;text-align:center;
   font-weight:700;font-size:clamp(14px,2.4vw,17px)}
 
 section{padding:50px 0}
@@ -128,11 +138,19 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
 
 <div class="hero wrap">
   <img class="logo" src="assets/logo.png" alt="부산 낙곱새 BUSAN NAKGOPSAE">
-  <p>
+  <p class="tag">
     <span data-l="vi">Lẩu lòng bò Busan · Giao tận nhà tại TP.HCM</span>
     <span data-l="ko">부산 낙곱새 · 호치민 밀키트 배달</span>
     <span data-l="en">Busan beef tripe hot pot · Delivered in HCMC</span>
   </p>
+
+  <a class="cta" href="#menu">
+    <span data-l="vi">Xem thực đơn →</span><span data-l="ko">메뉴 보기 →</span><span data-l="en">See the menu →</span>
+  </a>
+
+  <span class="ctl">
+    <span data-l="vi">Đặt hàng · Liên hệ</span><span data-l="ko">주문 · 문의</span><span data-l="en">Order · Contact</span>
+  </span>
 
   <div class="icons">
     <!-- Zalo -->
@@ -203,7 +221,7 @@ html[data-lang="en"] [data-l~="en"]{display:revert}
   <span data-l="en">Delivery every day 3–7 PM · Free in Thao Dien / An Phu</span>
 </div>
 
-<section class="wrap">
+<section class="wrap" id="menu">
   <h2 class="disp">MENU</h2>
   <p class="note mkit"><span data-l="vi">Tất cả là bộ nấu sẵn (meal kit)</span><span data-l="ko">전 메뉴 밀키트입니다</span><span data-l="en">Everything is a meal kit</span></p>
   <div class="menu">
